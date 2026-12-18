@@ -3,9 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Phone } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
+  { label: "Software & Digital", href: "/software-and-digital", icon: "S" },
   { label: "Prices & Process", href: "/prices-and-process", icon: "P" },
   { label: "Projects", href: "/project", icon: "P" },
 ];
@@ -34,6 +36,7 @@ const productLinks = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
 
@@ -59,11 +62,11 @@ export default function Navbar() {
           />
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-5 md:flex lg:gap-8">
           <li className="group relative">
             <Link
               href="/configurator-selection"
-              className="flex items-center gap-1.5 text-sm font-medium text-brand-mid transition-colors hover:text-brand-orange"
+              className="flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-brand-mid transition-colors hover:text-brand-orange"
               aria-haspopup="true"
             >
               Products
@@ -91,21 +94,32 @@ export default function Navbar() {
               </div>
             </div>
           </li>
-          {links.map((l) => (
-            <li key={l.label}>
-              <Link
-                href={l.href}
-                className="text-sm font-medium text-brand-mid transition-colors hover:text-brand-orange"
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
+          {links.map((l) => {
+            const isActive = pathname === l.href;
+            return (
+              <li key={l.label}>
+                <Link
+                  href={l.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative inline-flex items-center gap-1.5 whitespace-nowrap text-sm transition-colors ${
+                    isActive
+                      ? "font-bold text-brand-orange"
+                      : "font-medium text-brand-mid hover:text-brand-orange"
+                  }`}
+                >
+                  {isActive && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" aria-hidden="true" />
+                  )}
+                  <span>{l.label}</span>
+                </Link>
+              </li>
+            );
+          })}
           <li>
             <button
               type="button"
               onClick={() => setContactOpen(true)}
-              className="text-sm font-medium text-brand-mid transition-colors hover:text-brand-orange"
+              className="whitespace-nowrap text-sm font-medium text-brand-mid transition-colors hover:text-brand-orange"
             >
               Contact
             </button>
@@ -113,7 +127,7 @@ export default function Navbar() {
           <li>
             <Link
               href="/quote"
-              className="rounded bg-brand-orange px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+              className="whitespace-nowrap rounded bg-brand-orange px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
             >
               Get a Quote
             </Link>
@@ -198,19 +212,33 @@ export default function Navbar() {
               </div>
             </div>
 
-            {links.map((l) => (
-              <Link
-                key={l.label}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="group flex items-center gap-4 rounded-md px-1 py-3.5 text-sm font-bold uppercase tracking-[0.14em] text-brand-dark transition hover:bg-orange-50 hover:text-brand-orange"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-gray-200 bg-gray-50 text-xs font-black text-brand-orange transition group-hover:border-orange-200 group-hover:bg-white">
-                  {l.icon}
-                </span>
-                <span>{l.label}</span>
-              </Link>
-            ))}
+            {links.map((l) => {
+              const isActive = pathname === l.href;
+              return (
+                <Link
+                  key={l.label}
+                  href={l.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`group flex items-center gap-4 rounded-md px-1 py-3.5 text-sm font-bold uppercase tracking-[0.14em] transition ${
+                    isActive
+                      ? "bg-orange-50 text-brand-orange"
+                      : "text-brand-dark hover:bg-orange-50 hover:text-brand-orange"
+                  }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded border text-xs font-black transition ${
+                      isActive
+                        ? "border-brand-orange bg-brand-orange text-white"
+                        : "border-gray-200 bg-gray-50 text-brand-orange group-hover:border-orange-200 group-hover:bg-white"
+                    }`}
+                  >
+                    {l.icon}
+                  </span>
+                  <span>{l.label}</span>
+                </Link>
+              );
+            })}
             <button
               type="button"
               onClick={() => {

@@ -119,6 +119,37 @@ html { scroll-behavior: smooth; }
     transform: scale(1.035);
     filter: saturate(1.08) contrast(1.03);
   }
+
+  .digital-float {
+    animation: digitalFloat 6s ease-in-out infinite;
+  }
+
+  .digital-float-delayed {
+    animation: digitalFloat 7.2s ease-in-out 1.1s infinite;
+  }
+
+  .digital-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: digitalMarquee 28s linear infinite;
+  }
+
+  .digital-marquee-wrap:hover .digital-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .digital-tab-enter {
+    animation: digitalTabIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .digital-grid-pan {
+    animation: digitalGridPan 22s linear infinite;
+  }
+
+  .digital-bar-grow {
+    transform-origin: bottom;
+    animation: digitalBarGrow 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
 @keyframes navDrop {
@@ -182,6 +213,56 @@ html { scroll-behavior: smooth; }
     opacity: 1;
     transform: translateY(0) scale(1);
     filter: blur(0);
+  }
+}
+
+@keyframes digitalFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes digitalMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes digitalTabIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes digitalGridPan {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 48px 48px, 48px 48px;
+  }
+}
+
+@keyframes digitalBarGrow {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
   }
 }
 
